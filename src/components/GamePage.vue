@@ -16,7 +16,7 @@
       <div class="header-right">
         <div class="lives-display">
           <span
-            v-for="i in 3"
+            v-for="i in INITIAL_LIVES"
             :key="i"
             class="heart"
             :class="{ 'heart-lost': i > lives }"
@@ -37,7 +37,7 @@
     >
       <div
         class="timer-fill"
-        :style="{ width: (timeLeft / 15) * 100 + '%' }"
+        :style="{ width: (timeLeft / TIME_PER_QUESTION) * 100 + '%' }"
       ></div>
       <span class="timer-text">{{ timeLeft }}s</span>
     </div>
@@ -95,6 +95,7 @@ import { useQuizStore } from '../stores/quiz'
 import { storeToRefs } from 'pinia'
 import { formatComboDisplay } from '../utils/score'
 import { getCategoryName } from '../api/quiz'
+import { TIME_PER_QUESTION, INITIAL_LIVES } from '../constants/game'
 import LifelineButtons from './LifelineButtons.vue'
 import HintSidebar from './HintSidebar.vue'
 
